@@ -45,6 +45,9 @@ jobs:
       - name: Build solution
         run: dotnet build Playwright_API_Automation.slnx --configuration Release --no-restore
 
+      - name: Install Playwright Browsers
+        run: pwsh Playwright_API_Automation/bin/Release/net10.0/playwright.ps1 install chromium
+
       - name: Run API tests
         run: dotnet test Playwright_API_Automation.slnx --configuration Release --no-build --logger "trx;LogFileName=test-results.trx"
 
