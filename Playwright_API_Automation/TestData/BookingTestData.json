@@ -1,0 +1,24 @@
+﻿{
+  "ValidBooking": {
+    "firstname": "John",
+    "lastname": "Doe",
+    "totalprice": 500,
+    "depositpaid": true,
+    "bookingdates": {
+      "checkin": "2026-12-01",
+      "checkout": "2026-12-05"
+    },
+    "additionalneeds": "Breakfast"
+  },
+  "UpdatedBooking": {
+    "firstname": "David",
+    "lastname": "Smith",
+    "totalprice": 1000,
+    "depositpaid": false,
+    "bookingdates": {
+      "checkin": "2026-12-10",
+      "checkout": "2026-12-15"
+    },
+    "additionalneeds": "Lunch"
+  }
+}

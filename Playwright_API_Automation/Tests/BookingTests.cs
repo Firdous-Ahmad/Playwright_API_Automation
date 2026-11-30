@@ -5,6 +5,7 @@ using System.Text.Json;
 using Microsoft.Playwright;
 using Playwright_API_Automation.Base;
 using Playwright_API_Automation.Models;
+using Playwright_API_Automation.TestData;
 
 namespace Playwright_API_Automation.Tests
 {
@@ -54,19 +55,7 @@ namespace Playwright_API_Automation.Tests
         [Test]
         public async Task CreateBooking_ShouldReturnSuccess()
         {
-            var booking = new Booking
-            {
-                FirstName = "John",
-                LastName = "Doe",
-                TotalPrice = 100,
-                DepositPaid = true,
-                BookingDates = new BookingDates
-                {
-                    Checkin = "2023-01-01",
-                    Checkout = "2023-01-05"
-                },
-                AdditionalNeeds = "Breakfast"
-            };
+            var booking = BookingTestData.GetValidBooking();
             var response = await Client.PostAsync("/booking", new APIRequestContextOptions
             {
                 DataObject = booking
@@ -140,19 +129,8 @@ namespace Playwright_API_Automation.Tests
         [Test]
         public async Task CreateBookingWithInvalidData_ShouldReturnBadRequest()
         {
-            var invalidBooking = new
-            {
-                FirstName = "John",
-                LastName = "Doe",
-                TotalPrice = -100, // Invalid total price
-                DepositPaid = true,
-                BookingDates = new
-                {
-                    Checkin = "2023-01-01",
-                    Checkout = "2023-01-05"
-                },
-                AdditionalNeeds = "Breakfast"
-            };
+            var invalidBooking = BookingTestData.GetValidBooking();
+            invalidBooking.TotalPrice = -100; // Invalid total price
             var response = await Client.PostAsync("/booking", new APIRequestContextOptions
             {
                 DataObject = invalidBooking
@@ -166,19 +144,9 @@ namespace Playwright_API_Automation.Tests
         [Test]
         public async Task CreateBookingWithMissingFields_ShouldReturnBadRequest()
         {
-            var incompleteBooking = new
-            {
-                FirstName = "John",
-                // LastName is missing
-                TotalPrice = 100,
-                DepositPaid = true,
-                BookingDates = new
-                {
-                    Checkin = "2023-01-01",
-                    Checkout = "2023-01-05"
-                },
-                AdditionalNeeds = "Breakfast"
-            };
+            var incompleteBooking = BookingTestData.GetValidBooking();
+            // Remove a required field to simulate missing data
+            incompleteBooking.LastName = "";
             var response = await Client.PostAsync("/booking", new APIRequestContextOptions
             {
                 DataObject = incompleteBooking
@@ -223,20 +191,7 @@ namespace Playwright_API_Automation.Tests
         [Test]
         public async Task CreateBooking_ShouldReturnBookingId()
         {
-            var booking = new
-            {
-                firstname = "John",
-                lastname = "Doe",
-                totalprice = 500,
-                depositpaid = true,
-                bookingdates = new
-                {
-                    checkin = "2026-11-26",
-                    checkout = "2026-11-28"
-                },
-                additionalneeds = "Breakfast"
-            };
-
+            var booking = BookingTestData.GetValidBooking();
             var response = await Client.PostAsync("/booking",
                 new APIRequestContextOptions
                 {
@@ -263,19 +218,7 @@ namespace Playwright_API_Automation.Tests
         public async Task UpdateBookingWithPut_ShouldReturnUpdatedBooking()
         {
             // 1. Create a booking
-            var booking = new
-            {
-                firstname = "John",
-                lastname = "Doe",
-                totalprice = 500,
-                depositpaid = true,
-                bookingdates = new
-                {
-                    checkin = "2026-11-26",
-                    checkout = "2026-11-28"
-                },
-                additionalneeds = "Breakfast"
-            };
+            var booking = BookingTestData.GetValidBooking();
 
             var createResponse = await Client.PostAsync("/booking",
                 new APIRequestContextOptions
@@ -300,20 +243,7 @@ namespace Playwright_API_Automation.Tests
             }
 
             // 3. Prepare updated booking details
-            var updatedBooking = new
-            {
-                firstname = "David",
-                lastname = "Smith",
-                totalprice = 1000,
-                depositpaid = false,
-                bookingdates = new
-                {
-                    checkin = "2026-12-01",
-                    checkout = "2026-12-05"
-                },
-                additionalneeds = "Lunch"
-            };
-
+            var updatedBooking = BookingTestData.GetUpdatedBooking();
             // 4. Send PUT request
             var putResponse = await Client.PutAsync($"/booking/{bookingId}",
                 new APIRequestContextOptions
@@ -343,19 +273,7 @@ namespace Playwright_API_Automation.Tests
         public async Task UpdateBookingWithPatch_ShouldUpdateSelectedFields()
         {
             // 1. Create a booking
-            var booking = new
-            {
-                firstname = "John",
-                lastname = "Doe",
-                totalprice = 500,
-                depositpaid = true,
-                bookingdates = new
-                {
-                    checkin = "2026-11-26",
-                    checkout = "2026-11-28"
-                },
-                additionalneeds = "Breakfast"
-            };
+            var booking = BookingTestData.GetValidBooking();
 
             var createResponse = await Client.PostAsync("/booking",
                 new APIRequestContextOptions
@@ -423,18 +341,7 @@ namespace Playwright_API_Automation.Tests
         public async Task DeleteBookingWithAuthentication_ShouldReturnCreated()
         {
             // Create a booking
-            var booking = new
-            {
-                firstname = "John",
-                lastname = "Doe",
-                totalprice = 500,
-                depositpaid = true,
-                bookingdates = new
-                {
-                    checkin = "2026-11-26",
-                    checkout = "2026-11-28"
-                }
-            };
+            var booking = BookingTestData.GetValidBooking();
 
             var createResponse = await Client.PostAsync("/booking",
                 new APIRequestContextOptions
