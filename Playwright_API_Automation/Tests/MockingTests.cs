@@ -16,7 +16,7 @@ namespace Playwright_API_Automation.Tests
             var browser = await Playwright.Chromium.LaunchAsync(
                 new BrowserTypeLaunchOptions
                 {
-                    Headless = false
+                    Headless = true
                 });
 
             try
@@ -85,7 +85,7 @@ namespace Playwright_API_Automation.Tests
             var browser = await Playwright.Chromium.LaunchAsync(
                 new BrowserTypeLaunchOptions
                 {
-                    Headless = false
+                    Headless = true
                 });
             try
             {
@@ -130,7 +130,7 @@ namespace Playwright_API_Automation.Tests
         public async Task Intercept_BookingUsingAbort()
         {
             var browser = await Playwright.Chromium.LaunchAsync(
-                new BrowserTypeLaunchOptions { Headless = false });
+                new BrowserTypeLaunchOptions { Headless = true });
 
             try
             {
