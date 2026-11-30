@@ -14,6 +14,10 @@ jobs:
   build-and-test:
     runs-on: ubuntu-latest
 
+    env:
+      BOOKING_USERNAME: ${{ secrets.BOOKING_USERNAME }}
+      BOOKING_PASSWORD: ${{ secrets.BOOKING_PASSWORD }}
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
